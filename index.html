@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Runner - Modern Browser Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="container">
+            <header>
+                <h1>Maze Runner</h1>
+                <p class="subtitle">Navigate through 50 unique mazes to reach the exit!</p>
+            </header>
+            
+            <div class="menu-options">
+                <button id="startGameBtn" class="menu-btn">Start Game</button>
+                <button id="levelSelectBtn" class="menu-btn">Level Selection</button>
+                <button id="gameModesBtn" class="menu-btn">Game Modes</button>
+                <button id="settingsMenuBtn" class="menu-btn">Settings</button>
+                <button id="instructionsMenuBtn" class="menu-btn">How to Play</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level Selection Screen -->
+    <div id="levelSelectScreen" class="screen">
+        <div class="container">
+            <header>
+                <h2>Select Level</h2>
+                <p class="subtitle">Choose your challenge</p>
+            </header>
+            
+            <div class="level-grid" id="levelGrid">
+                <!-- Levels will be generated here -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="backToMenuFromLevels" class="back-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Modes Screen -->
+    <div id="gameModesScreen" class="screen">
+        <div class="container">
+            <header>
+                <h2>Game Modes</h2>
+                <p class="subtitle">Choose your maze style</p>
+            </header>
+            
+            <div class="mode-selection">
+                <div class="mode-card" data-mode="classic">
+                    <h3>Classic Maze</h3>
+                    <p>Traditional maze with walls and paths</p>
+                </div>
+                <div class="mode-card" data-mode="spiral">
+                    <h3>Spiral Maze</h3>
+                    <p>Circular maze patterns</p>
+                </div>
+                <div class="mode-card" data-mode="island">
+                    <h3>Island Maze</h3>
+                    <p>Multiple paths with dead ends</p>
+                </div>
+                <div class="mode-card" data-mode="open">
+                    <h3>Open Field</h3>
+                    <p>More open space with obstacles</p>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="backToMenuFromModes" class="back-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="container">
+            <div class="game-header">
+                <button id="backToLevels" class="back-btn">Exit Level</button>
+                <div class="game-stats">
+                    <span>Level: <span id="currentLevelDisplay">1</span></span>
+                    <span>Score: <span id="currentScoreDisplay">0</span></span>
+                    <span>Time: <span id="currentTimeDisplay">60</span></span>
+                    <span>Lives: <span id="currentLivesDisplay">3</span></span>
+                </div>
+            </div>
+            
+            <div class="game-board-container">
+                <div class="game-board" id="gameBoard">
+                    <!-- Maze will be generated here -->
+                </div>
+            </div>
+            
+            <div class="game-controls">
+                <button id="pauseBtn" class="control-btn">Pause</button>
+                <button id="resetLevelBtn" class="control-btn">Reset Level</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="container">
+            <div class="results-content" id="resultsContent">
+                <!-- Results will be displayed here -->
+            </div>
+            
+            <div class="results-buttons" id="resultsButtons">
+                <!-- Dynamic buttons based on game state -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen">
+        <div class="container">
+            <header>
+                <h2>Game Settings</h2>
+            </header>
+            
+            <div class="settings-panel">
+                <div class="setting-group">
+                    <span>Sound Effects:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <span>Music:</span>
+                    <label class="switch">
+                        <input type="checkbox" id="musicToggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <div class="setting-group">
+                    <span>Difficulty:</span>
+                    <select id="difficultySelect">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                
+                <div class="setting-group">
+                    <span>Theme:</span>
+                    <div class="theme-selector">
+                        <div class="theme theme-1 active" data-theme="1"></div>
+                        <div class="theme theme-2" data-theme="2"></div>
+                        <div class="theme theme-3" data-theme="3"></div>
+                        <div class="theme theme-4" data-theme="4"></div>
+                        <div class="theme theme-5" data-theme="5"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="applySettings" class="menu-btn">Apply Settings</button>
+                <button id="backToMenuFromSettings" class="back-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Screen -->
+    <div id="instructionsScreen" class="screen">
+        <div class="container">
+            <header>
+                <h2>How to Play</h2>
+            </header>
+            
+            <div class="instructions-panel">
+                <div class="instruction-section">
+                    <h3>Controls</h3>
+                    <ul>
+                        <li>Use <strong>Arrow Keys</strong> or <strong>WASD</strong> to move</li>
+                        <li>Navigate to the yellow exit to complete the level</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-section">
+                    <h3>Game Elements</h3>
+                    <ul>
+                        <li><span class="coin-demo"></span> Coins: Collect for points and extra time</li>
+                        <li><span class="trap-demo"></span> Traps: Avoid to prevent time loss</li>
+                        <li><span class="powerup-demo"></span> Power-ups: Special bonuses</li>
+                    </ul>
+                </div>
+                
+                <div class="instruction-section">
+                    <h3>Game Modes</h3>
+                    <ul>
+                        <li><strong>Classic:</strong> Traditional maze layout</li>
+                        <li><strong>Spiral:</strong> Circular maze patterns</li>
+                        <li><strong>Island:</strong> Multiple path choices</li>
+                        <li><strong>Open Field:</strong> More space with obstacles</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="backToMenuFromInstructions" class="back-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
